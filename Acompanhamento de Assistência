@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M Cavaleiro Reparações — Acompanhamento de Assistência</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --whatsapp: #25d366;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #2563eb);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .brand h1 { font-size: 16px; font-weight: 700; }
+    .brand p { font-size: 12px; color: var(--muted); }
+
+    .badge-mode {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+    }
+    .badge-mode.admin {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--warning);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Search box */
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.05s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #052e16; font-weight: 700; }
+    .btn-wa { background: var(--whatsapp); color: #052e16; font-weight: 700; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 8px; }
+
+    /* Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .info-item span { display: block; font-size: 11px; color: var(--muted); }
+    .info-item strong { font-size: 14px; }
+
+    /* ETA Banner */
+    .eta-banner {
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(14, 165, 233, 0.4);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .eta-banner strong { color: #38bdf8; font-size: 14px; }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid transparent;
+    }
+
+    .step.done { opacity: 0.72; }
+    .step.current {
+      background: rgba(14, 165, 233, 0.12);
+      border-color: rgba(14, 165, 233, 0.45);
+    }
+
+    .step-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step.done .step-dot {
+      background: var(--success);
+      border-color: var(--success);
+      color: #052e16;
+    }
+    .step.current .step-dot {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+    }
+
+    .step-content h4 { font-size: 14px; font-weight: 600; }
+    .step-content p { font-size: 12px; color: var(--muted); }
+
+    /* Quote Box */
+    .quote-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .quote-box.approved {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+    .quote-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      padding: 4px 0;
+    }
+    .quote-row.total {
+      border-top: 1px dashed var(--border);
+      margin-top: 6px;
+      padding-top: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fbbf24;
+    }
+    .quote-box.approved .quote-row.total { color: #34d399; }
+
+    .mbway-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-top: 10px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* FAQ Accordion */
+    details {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    summary {
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    details p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Admin Controls */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .full { grid-column: 1 / -1; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      border: 1px solid var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      z-index: 99;
+      display: none;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 12px 0 24px;
+    }
+    .footer a { color: var(--primary); text-decoration: none; }
+
+    @media (max-width: 520px) {
+      .info-grid, .admin-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Cabeçalho -->
+    <header class="header">
+      <div class="brand" id="brandTrigger" title="M Cavaleiro Reparações">
+        <div class="brand-badge">MC</div>
+        <div>
+          <h1>M Cavaleiro Reparações</h1>
+          <p>Assistência Técnica &amp; Climatização</p>
+        </div>
+      </div>
+      <span class="badge-mode" id="modeBadge">Portal do Cliente</span>
+    </header>
+
+    <!-- Pesquisa de Pedido -->
+    <section class="card">
+      <div class="card-title">
+        <span>Consultar Pedido de Assistência</span>
+        <span id="syncStatus" style="font-size:11px; color:#38bdf8;">Modo Local</span>
+      </div>
+      <div class="search-row">
+        <input type="text" id="orderInput" placeholder="Ex: MC-1042" />
+        <button class="btn-primary" onclick="loadOrderFromInput()">Abrir</button>
+      </div>
+    </section>
+
+    <!-- Painel Técnico (Visível apenas com ?admin=1 ou 5 cliques no logótipo) -->
+    <section class="card" id="adminPanel" style="display:none; border-color: rgba(245,158,11,0.5);">
+      <div class="card-title">
+        <span style="color:#fbbf24;">Painel Técnico — Gestão Rápida</span>
+        <button class="btn-outline btn-sm" onclick="toggleAdmin(false)">Sair</button>
+      </div>
+
+      <div class="admin-grid">
+        <div>
+          <label style="font-size:11px;color:var(--muted);">ID do Pedido</label>
+          <input type="text" id="admId" placeholder="MC-1043" />
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--muted);">Telemóvel Cliente (WhatsApp)</label>
+          <input type="tel" id="admPhone" placeholder="912345678" />
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--muted);">Nome do Cliente</label>
+          <input type="text" id="admClient" placeholder="Ex: João Silva" />
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--muted);">Eletrodoméstico / Marca</label>
+          <input type="text" id="admAppliance" placeholder="Ex: Frigorífico LG Inverter" />
+        </div>
+        <div class="full">
+          <label style="font-size:11px;color:var(--muted);">Etapa Atual</label>
+          <select id="admStep"></select>
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--muted);">Aviso ETA (A Caminho)</label>
+          <select id="admEta">
+            <option value="">Sem aviso ativo</option>
+            <option value="Técnico a caminho — chegada prevista em 15 min">Chegada em 15 min</option>
+            <option value="Técnico a caminho — chegada prevista em 25 min">Chegada em 25 min</option>
+            <option value="Técnico a caminho — chegada prevista em 40 min">Chegada em 40 min</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--muted);">Orçamento Total (€)</label>
+          <input type="number" id="admQuote" placeholder="Ex: 180" step="1" />
+        </div>
+        <div class="full">
+          <label style="font-size:11px;color:var(--muted);">Nota Técnica para o Cliente</label>
+          <input type="text" id="admNote" placeholder="Ex: Compressor inverter e filtro desidratador incluídos." />
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="btn-primary" onclick="saveAdminOrder()" style="flex:1;">Guardar Alterações</button>
+        <button class="btn-wa" onclick="sendWhatsAppUpdate()" style="flex:1;">Enviar Atualização WhatsApp</button>
+        <button class="btn-outline" onclick="copyClientLink()">Copiar Link Cliente</button>
+      </div>
+    </section>
+
+    <!-- Detalhes do Pedido (Vista Cliente) -->
+    <div id="orderView" style="display:none;">
+      <section class="card">
+        <div class="card-title">
+          <span id="viewOrderId">Pedido #MC-1042</span>
+          <span id="viewDate" style="font-weight:400;">Atualizado hoje</span>
+        </div>
+
+        <div class="eta-banner" id="etaBanner" style="display:none;">
+          <div>
+            <div style="font-size:11px; text-transform:uppercase; color:var(--muted);">Deslocação em Curso</div>
+            <strong id="etaText">Técnico a caminho — chegada prevista em 25 min</strong>
+          </div>
+          <span>🚐</span>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <span>Cliente</span>
+            <strong id="viewClient">—</strong>
+          </div>
+          <div class="info-item">
+            <span>Equipamento</span>
+            <strong id="viewAppliance">—</strong>
+          </div>
+          <div class="info-item full" id="viewNoteBox" style="display:none;">
+            <span>Informação Técnica</span>
+            <strong id="viewNote" style="font-weight:500; color:#e2e8f0;">—</strong>
+          </div>
+        </div>
+
+        <!-- Bloco de Orçamento e Sinal 50% -->
+        <div class="quote-box" id="quoteSection" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:14px;">Orçamento de Reparação</strong>
+            <span id="quoteBadge" style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; background:rgba(245,158,11,0.25); color:#fbbf24;">Aguardar Aprovação</span>
+          </div>
+          <div class="quote-row">
+            <span>Valor Total da Reparação</span>
+            <span id="qTotal">0 €</span>
+          </div>
+          <div class="quote-row">
+            <span>Dedução Taxa de Diagnóstico</span>
+            <span>- 50 €</span>
+          </div>
+          <div class="quote-row total">
+            <span>Sinal 50% para Encomenda de Peça</span>
+            <span id="qDeposit">0 €</span>
+          </div>
+          <div class="mbway-pill">
+            <span>MBWay / Suporte: <strong>931 369 490</strong></span>
+            <button class="btn-outline btn-sm" onclick="copyMbway()">Copiar</button>
+          </div>
+          <div id="approveActions" style="margin-top:12px;">
+            <button class="btn-success" style="width:100%;" onclick="approveQuote()">
+              ✓ Aprovar Orçamento e Confirmar Reparação
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Linha Temporal de Etapas -->
+      <section class="card">
+        <div class="card-title">
+          <span>Estado em Tempo Real</span>
+          <span id="progressText">Etapa 1 de 8</span>
+        </div>
+        <div class="timeline" id="timelineList"></div>
+      </section>
+
+      <!-- Ações Rápidas Self-Service (Evita Chamadas) -->
+      <section class="card">
+        <div class="card-title"><span>Ações Rápidas &amp; Perguntas Frequentes</span></div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">
+          <button class="btn-wa" onclick="sendPlatePhotoWa()">📷 Enviar Chapa / Foto</button>
+          <a href="tel:931369411" style="text-decoration:none;">
+            <button class="btn-outline" style="width:100%;">📞 Técnico: 931 369 411</button>
+          </a>
+        </div>
+
+        <details>
+          <summary>Como funciona a taxa de diagnóstico e reserva?</summary>
+          <p>O agendamento tem uma taxa de 50 €, totalmente dedutível no valor final caso aprove o orçamento de reparação.</p>
+        </details>
+        <details>
+          <summary>Quando é encomendada a peça de substituição?</summary>
+          <p>As peças originais são encomendadas imediatamente após a aprovação do orçamento e liquidação do sinal de 50% via MBWay (931 369 490).</p>
+        </details>
+        <details>
+          <summary>Como sei a que horas o técnico chega?</summary>
+          <p>Assim que o técnico inicia a deslocação para a sua morada, o aviso azul de chegada prevista (ETA) aparece no topo desta página e recebe notificação.</p>
+        </details>
+      </section>
+    </div>
+
+    <footer class="footer">
+      Canais Oficiais: Técnico <strong>931 369 411</strong> | MBWay / Suporte <strong>931 369 490</strong><br />
+      <a href="https://mcavaleiro.pt">mcavaleiro.pt</a>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO: Cola aqui o URL do teu Google Apps Script (Web App)
+    // Enquanto estiver vazio "", funciona em modo local/demonstração.
+    // =========================================================================
+    const SCRIPT_URL = "";
+
+    const STEPS = [
+      { id: 0, title: "Pedido Registado", desc: "Recebemos o seu pedido e abrimos a ficha técnica." },
+      { id: 1, title: "Triagem / Chapa de Características", desc: "A validar modelo exato e disponibilidade técnica." },
+      { id: 2, title: "Visita Técnica Agendada", desc: "Deslocação confirmada na janela horária combinada." },
+      { id: 3, title: "Diagnóstico no Local", desc: "Testes técnicos em curso ao equipamento." },
+      { id: 4, title: "Orçamento Enviado / Aguardar Sinal 50%", desc: "A aguardar aprovação e sinal MBWay para encomenda." },
+      { id: 5, title: "Peça Encomendada", desc: "Componente original pedido ao fornecedor oficial." },
+      { id: 6, title: "Peça Rececionada — A Agendar Montagem", desc: "Material em stock na nossa oficina; contacto em breve." },
+      { id: 7, title: "Reparação Concluída & Testada", desc: "Equipamento operacional e coberto por garantia." }
+    ];
+
+    // Base local de demonstração
+    const DEFAULT_ORDERS = {
+      "MC-1042": {
+        id: "MC-1042",
+        client: "Carla Mendes",
+        phone: "910000000",
+        appliance: "Frigorífico Combinado LG No-Frost",
+        step: 4,
+        eta: "",
+        quoteTotal: 190,
+        approved: false,
+        note: "Substituição de motocompressor inverter + carga de gás R600a.",
+        updatedAt: "Hoje"
+      }
+    };
+
+    let ordersDB = JSON.parse(localStorage.getItem("mc_orders_db") || "null") || DEFAULT_ORDERS;
+    let currentOrder = null;
+    let logoClicks = 0;
+
+    // Inicialização
+    (function init() {
+      const select = document.getElementById("admStep");
+      STEPS.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.id;
+        opt.textContent = `${s.id + 1}. ${s.title}`;
+        select.appendChild(opt);
+      });
+
+      document.getElementById("syncStatus").textContent = SCRIPT_URL ? "Ligado ao Sheets" : "Modo Local";
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("admin") === "1") toggleAdmin(true);
+
+      const urlId = params.get("id") || "MC-1042";
+      document.getElementById("orderInput").value = urlId;
+      loadOrder(urlId);
+
+      // Atalho secreto: 5 cliques no logótipo abre o Painel Técnico
+      document.getElementById("brandTrigger").addEventListener("click", () => {
+        logoClicks++;
+        if (logoClicks >= 5) {
+          logoClicks = 0;
+          const isHidden = document.getElementById("adminPanel").style.display === "none";
+          toggleAdmin(isHidden);
+        }
+      });
+    })();
+
+    function toggleAdmin(show) {
+      const panel = document.getElementById("adminPanel");
+      const badge = document.getElementById("modeBadge");
+      panel.style.display = show ? "block" : "none";
+      badge.textContent = show ? "Painel Técnico" : "Portal do Cliente";
+      badge.classList.toggle("admin", show);
+      if (show && currentOrder) fillAdminForm(currentOrder);
+    }
+
+    function loadOrderFromInput() {
+      const id = document.getElementById("orderInput").value.trim().toUpperCase();
+      if (!id) return showToast("Introduza o código do pedido.");
+      loadOrder(id);
+    }
+
+    async function loadOrder(id) {
+      id = id.toUpperCase();
+      if (SCRIPT_URL) {
+        try {
+          const res = await fetch(`${SCRIPT_URL}?id=${encodeURIComponent(id)}`);
+          const data = await res.json();
+          if (data && data.id) {
+            currentOrder = data;
+            renderOrder(currentOrder);
+            return;
+          }
+        } catch (e) {
+          showToast("Erro ao ligar ao Google Sheets. A usar cópia local.");
+        }
+      }
+
+      if (ordersDB[id]) {
+        currentOrder = ordersDB[id];
+        renderOrder(currentOrder);
+      } else {
+        showToast(`Pedido ${id} não encontrado.`);
+      }
+    }
+
+    function renderOrder(order) {
+      document.getElementById("orderView").style.display = "block";
+      document.getElementById("viewOrderId").textContent = `Pedido #${order.id}`;
+      document.getElementById("viewDate").textContent = order.updatedAt || "Atualizado";
+      document.getElementById("viewClient").textContent = order.client;
+      document.getElementById("viewAppliance").textContent = order.appliance;
+
+      // Nota técnica
+      const noteBox = document.getElementById("viewNoteBox");
+      if (order.note) {
+        noteBox.style.display = "block";
+        document.getElementById("viewNote").textContent = order.note;
+      } else {
+        noteBox.style.display = "none";
+      }
+
+      // ETA
+      const etaBanner = document.getElementById("etaBanner");
+      if (order.eta) {
+        etaBanner.style.display = "flex";
+        document.getElementById("etaText").textContent = order.eta;
+      } else {
+        etaBanner.style.display = "none";
+      }
+
+      // Orçamento e Sinal 50%
+      const quoteSec = document.getElementById("quoteSection");
+      const total = Number(order.quoteTotal || 0);
+      if (total > 0) {
+        quoteSec.style.display = "block";
+        const afterDiag = Math.max(0, total - 50);
+        const deposit = Math.round(afterDiag * 0.5);
+        document.getElementById("qTotal").textContent = `${total} €`;
+        document.getElementById("qDeposit").textContent = `${deposit} €`;
+
+        const badge = document.getElementById("quoteBadge");
+        const actions = document.getElementById("approveActions");
+        if (order.approved) {
+          quoteSec.classList.add("approved");
+          badge.textContent = "✓ Orçamento Aprovado";
+          badge.style.background = "rgba(16,185,129,0.25)";
+          badge.style.color = "#34d399";
+          actions.style.display = "none";
+        } else {
+          quoteSec.classList.remove("approved");
+          badge.textContent = "Aguardar Aprovação";
+          badge.style.background = "rgba(245,158,11,0.25)";
+          badge.style.color = "#fbbf24";
+          actions.style.display = "block";
+        }
+      } else {
+        quoteSec.style.display = "none";
+      }
+
+      // Timeline
+      const stepIdx = Number(order.step || 0);
+      document.getElementById("progressText").textContent = `Etapa ${stepIdx + 1} de ${STEPS.length}`;
+      const list = document.getElementById("timelineList");
+      list.innerHTML = "";
+
+      STEPS.forEach((s, idx) => {
+        const div = document.createElement("div");
+        div.className = "step" + (idx < stepIdx ? " done" : idx === stepIdx ? " current" : "");
+        div.innerHTML = `
+          <div class="step-dot">${idx < stepIdx ? "✓" : idx + 1}</div>
+          <div class="step-content">
+            <h4>${s.title}</h4>
+            <p>${s.desc}</p>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+
+      if (document.getElementById("adminPanel").style.display !== "none") {
+        fillAdminForm(order);
+      }
+    }
+
+    function fillAdminForm(o) {
+      document.getElementById("admId").value = o.id || "";
+      document.getElementById("admPhone").value = o.phone || "";
+      document.getElementById("admClient").value = o.client || "";
+      document.getElementById("admAppliance").value = o.appliance || "";
+      document.getElementById("admStep").value = o.step ?? 0;
+      document.getElementById("admEta").value = o.eta || "";
+      document.getElementById("admQuote").value = o.quoteTotal || "";
+      document.getElementById("admNote").value = o.note || "";
+    }
+
+    async function saveAdminOrder() {
+      const id = document.getElementById("admId").value.trim().toUpperCase();
+      if (!id) return showToast("Indique o ID do pedido.");
+
+      const updated = {
+        id,
+        phone: document.getElementById("admPhone").value.trim(),
+        client: document.getElementById("admClient").value.trim() || "Cliente",
+        appliance: document.getElementById("admAppliance").value.trim() || "Eletrodoméstico",
+        step: Number(document.getElementById("admStep").value),
+        eta: document.getElementById("admEta").value,
+        quoteTotal: Number(document.getElementById("admQuote").value || 0),
+        approved: (ordersDB[id] && ordersDB[id].id === id) ? ordersDB[id].approved : false,
+        note: document.getElementById("admNote").value.trim(),
+        updatedAt: new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" })
+      };
+
+      ordersDB[id] = updated;
+      localStorage.setItem("mc_orders_db", JSON.stringify(ordersDB));
+      currentOrder = updated;
+      document.getElementById("orderInput").value = id;
+      renderOrder(updated);
+
+      if (SCRIPT_URL) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "upsert", order: updated })
+          });
+        } catch (e) {}
+      }
+      showToast(`Pedido ${id} atualizado.`);
+    }
+
+    async function approveQuote() {
+      if (!currentOrder) return;
+      currentOrder.approved = true;
+      currentOrder.step = Math.max(currentOrder.step, 4);
+      ordersDB[currentOrder.id] = currentOrder;
+      localStorage.setItem("mc_orders_db", JSON.stringify(ordersDB));
+      renderOrder(currentOrder);
+
+      if (SCRIPT_URL) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "approve", id: currentOrder.id })
+          });
+        } catch (e) {}
+      }
+      showToast("Orçamento aprovado com sucesso!");
+    }
+
+    function sendWhatsAppUpdate() {
+      if (!currentOrder) return;
+      const phone = (currentOrder.phone || "").replace(/\D/g, "");
+      const fullPhone = phone.startsWith("351") ? phone : `351${phone}`;
+      const stepObj = STEPS[currentOrder.step] || STEPS[0];
+      const portalUrl = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(currentOrder.id)}`;
+
+      let msg = `Olá ${currentOrder.client}, atualização do seu pedido *${currentOrder.id}* (${currentOrder.appliance}) na *M Cavaleiro Reparações*:\n\n`;
+      msg += `📌 *Estado:* ${stepObj.title}\n`;
+      if (currentOrder.eta) msg += `🚐 *Aviso:* ${currentOrder.eta}\n`;
+      if (currentOrder.quoteTotal > 0 && !currentOrder.approved) {
+        const deposit = Math.round(Math.max(0, currentOrder.quoteTotal - 50) * 0.5);
+        msg += `💶 *Orçamento:* ${currentOrder.quoteTotal} € (Sinal 50% MBWay: ${deposit} € para 931 369 490)\n`;
+      }
+      msg += `\nAcompanhe aqui em tempo real:\n${portalUrl}`;
+
+      window.open(`https://wa.me/${fullPhone}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function sendPlatePhotoWa() {
+      const id = currentOrder ? currentOrder.id : "Novo Pedido";
+      const msg = `Olá M Cavaleiro Reparações, envio a foto da chapa de características referente ao pedido *${id}*.`;
+      window.open(`https://wa.me/351931369411?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function copyClientLink() {
+      if (!currentOrder) return;
+      const url = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(currentOrder.id)}`;
+      navigator.clipboard.writeText(url);
+      showToast("Link do cliente copiado!");
+    }
+
+    function copyMbway() {
+      navigator.clipboard.writeText("931369490");
+      showToast("Número MBWay 931 369 490 copiado!");
+    }
+
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
+  </script>
+</body>
+</html>
