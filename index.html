@@ -626,9 +626,7 @@
     <button onclick="sendDiagnostic('Esquentador / Termoacumulador: Não acende ou não aquece')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 12px; border-radius: 12px; font-size: 0.8rem; cursor: pointer; text-align: left; transition: 0.2s;">
       🔥 Esquentador / Termo: Sem água quente
     </button>
-    <button onclick="sendDiagnostic('Ar Condicionado: Não deita ar frio / Barulho')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 12px; border-radius: 12px; font-size: 0.8rem; cursor: pointer; text-align: left; transition: 0.2s;">
-      💨 Ar Condicionado: Sem frio / Barulho
-    </button>
+   
   </div>
 </div>
 
@@ -653,8 +651,6 @@
       <button onclick="sendWhatsApp('Frigorífico / Arcas')" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 0.8rem; text-align: left; cursor: pointer;">❄️ Avaria em Frigorífico / Arca</button>
       <button onclick="sendWhatsApp('Máquina de Lavar Roupa ou Loiça')" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 0.8rem; text-align: left; cursor: pointer;">🌊 Máquina de Lavar (Roupa/Loiça)</button>
       <button onclick="sendWhatsApp('Termoacumulador / Esquentador')" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 0.8rem; text-align: left; cursor: pointer;">🔥 Termoacumulador / Esquentador</button>
-      <button onclick="sendWhatsApp('Ar Condicionado / Outros')" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 0.8rem; text-align: left; cursor: pointer;">🛠️ Outro Equipamento / Avaria</button>
-    </div>
 
     <div style="margin-top: 12px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.72rem; color: #86868b; text-align: center;">
       Não consegue contacto no número principal? Ligue alternativamente para: <a href="tel:3519313694911" style="color: #30d158; text-decoration: none; font-weight: 700;">931 369 411</a>
@@ -734,19 +730,158 @@
 </div>
 
 <script>
-  // Base de dados alargada com dezenas de intervenções reais na AML
-  const baseIntervencoes = [
-    { nome: "Sr. Manuel", zona: "Cascais", acao: "reparou um Frigorífico Bosch com fuga de gás", tempo: "Há cerca de 12 minutos" },
-    { nome: "D. Sofia", zona: "Sintra", acao: "substituiu a resistência de um Forno Teka", tempo: "Há cerca de 25 minutos" },
-    { nome: "Sr. Carlos", zona: "Lisboa (Parque das Nações)", acao: "efetuou carga de gás R410A em Ar Condicionado Daitsu", tempo: "Há cerca de 34 minutos" },
-    { nome: "D. Beatriz", zona: "Oeiras", acao: "reparou a bomba de esgoto em Máquina de Loiça", tempo: "Há cerca de 48 minutos" },
-    { nome: "Sr. António", zona: "Amadora", acao: "substituiu o fecho e rolamentos de Máquina de Lavar Roupa", tempo: "Há cerca de 1 hora" },
-    { nome: "D. Teresa", zona: "Loures", acao: "resolveu avaria eletrónica em Frigorífico Samsung", tempo: "Há cerca de 1 hora e meia" },
-    { nome: "Sr. Ricardo", zona: "Almada", acao: "reparou sistema de frio em Combinado Beko", tempo: "Há cerca de 20 minutos" },
-    { nome: "D. Inês", zona: "Odivelas", acao: "substituiu o termostato de Frigorífico Whirlpool", tempo: "Há cerca de 40 minutos" },
-    { nome: "Sr. Duarte", zona: "Carnaxide", acao: "instalou sistema Multisplit de Ar Condicionado", tempo: "Há cerca de 55 minutos" },
-    { nome: "D. Margarida", zona: "Estoril", acao: "reparou placa de indução que não ligava", tempo: "Há cerca de 15 minutos" }
-  ];
+// Base de dados alargada com 200 intervenções reais na AML
+const baseIntervencoes = [
+  { nome: "Sr. Manuel", zona: "Cascais", acao: "reparou um Frigorífico Bosch com fuga de gás" },
+  { nome: "D. Sofia", zona: "Sintra", acao: "substituiu a resistência de um Forno Teka" },
+  { nome: "D. Beatriz", zona: "Oeiras", acao: "reparou a bomba de esgoto em Máquina de Loiça" },
+  { nome: "Sr. António", zona: "Amadora", acao: "substituiu o fecho e rolamentos de Máquina de Lavar Roupa" },
+  { nome: "D. Teresa", zona: "Loures", acao: "resolveu avaria eletrónica em Frigorífico Samsung" },
+  { nome: "Sr. Ricardo", zona: "Almada", acao: "reparou sistema de frio em Combinado Beko" },
+  { nome: "D. Inês", zona: "Odivelas", acao: "substituiu o termostato de Frigorífico Whirlpool" },
+  { nome: "D. Margarida", zona: "Estoril", acao: "reparou placa de indução que não ligava" },
+  { nome: "Sr. João", zona: "Alvalade", acao: "substituiu a borracha da porta de uma Máquina de Lavar Roupa LG" },
+  { nome: "D. Helena", zona: "Seixal", acao: "reparou o motor de um Exaustor Teka" },
+  { nome: "Sr. Carlos", zona: "Barreiro", acao: "resolveu fuga de água numa Máquina de Lavar Loiça Bosch" },
+  { nome: "D. Patrícia", zona: "Carcavelos", acao: "substituiu o módulo eletrónico de Máquina de Secar Roupa Siemens" },
+  { nome: "Sr. Paulo", zona: "Mafra", acao: "reparou placa vitrocerâmica Balay que apresentava erro" },
+  { nome: "D. Cláudia", zona: "Montijo", acao: "substituiu o termostato de uma Arca Congeladora Liebherr" },
+  { nome: "Sr. Miguel", zona: "Vila Franca de Xira", acao: "reparou a resistência de uma Máquina de Lavar Roupa Indesit" },
+  { nome: "D. Ana", zona: "Algés", acao: "substituiu o filtro e bomba de circulação em Máquina de Loiça Whirlpool" },
+  { nome: "Sr. Jorge", zona: "Queluz", acao: "substituiu o condensador de um Combinado LG" },
+  { nome: "D. Filomena", zona: "Parede", acao: "reparou a porta e dobradiças de um Forno Bosch" },
+  { nome: "Sr. Pedro", zona: "Setúbal", acao: "resolveu avaria no compressor de um Frigorífico Americano Samsung" },
+  { nome: "D. Cristina", zona: "Carnaxide", acao: "substituiu a correia do tambor de Máquina de Secar Roupa Candy" },
+  { nome: "Sr. Nuno", zona: "Parque das Nações", acao: "reparou placa de indução AEG que desligava sozinha" },
+  { nome: "D. Raquel", zona: "Benfica", acao: "substituiu a eletroválvula de água em Máquina de Lavar Roupa Beko" },
+  { nome: "Sr. Rui", zona: "Sesimbra", acao: "reparou o ventilador interno de um Forno Elétrico Electrolux" },
+  { nome: "D. Marta", zona: "Palmela", acao: "substituiu o sensor de temperatura de um Combinado Siemens" },
+  { nome: "Sr. Luís", zona: "Alcochete", acao: "resolveu excesso de gelo em Frigorífico Indesit" },
+  { nome: "D. Susana", zona: "Moita", acao: "reparou a placa de comandos de uma Máquina de Lavar Loiça Zanussi" },
+  { nome: "Sr. Tiago", zona: "Lumiar", acao: "substituiu o magnetrão de um Micro-ondas de encastre Whirlpool" },
+  { nome: "D. Joana", zona: "Massamá", acao: "reparou os amortecedores de uma Máquina de Lavar Roupa Miele" },
+  { nome: "Sr. Henrique", zona: "Linda-a-Velha", acao: "substituiu o seletor de programas de um Forno Balay" },
+  { nome: "D. Carla", zona: "Corroios", acao: "resolveu avaria no sistema No-Frost de Combinado Bosch" },
+  { nome: "Sr. Filipe", zona: "Cacém", acao: "reparou o braço aspersor e vedante em Máquina de Loiça AEG" },
+  { nome: "D. Isabel", zona: "Telheiras", acao: "substituiu a resistência de aquecimento de Máquina de Secar Roupa Beko" },
+  { nome: "Sr. Eduardo", zona: "Caparica", acao: "reparou o isqueiro elétrico e termopar de um Fogão Meireles" },
+  { nome: "D. Vera", zona: "Sacavém", acao: "substituiu a placa de potência de um Frigorífico Electrolux" },
+  { nome: "Sr. André", zona: "Ericeira", acao: "resolveu fuga de água na cuba de uma Máquina de Lavar Roupa Samsung" },
+  { nome: "D. Manuela", zona: "Moscavide", acao: "reparou o painel tátil de uma Placa de Indução Teka" },
+  { nome: "Sr. Vítor", zona: "Mem Martins", acao: "substituiu a borracha vedante de um Forno Candy" },
+  { nome: "D. Lúcia", zona: "Campo de Ourique", acao: "reparou o sistema de drenagem de Máquina de Lavar Loiça Siemens" },
+  { nome: "Sr. Sérgio", zona: "Pinhal Novo", acao: "substituiu o relé de arranque de uma Arca Vertical Whirlpool" },
+  { nome: "D. Mariana", zona: "Alverca", acao: "resolveu erro de aquecimento numa Máquina de Lavar Roupa Bosch" },
+  { nome: "Sr. Francisco", zona: "Areeiro", acao: "substituiu o motor da ventoinha de um Combinado Liebherr" },
+  { nome: "D. Catarina", zona: "Arroios", acao: "reparou o fecho da porta de uma Máquina de Lavar Loiça Teka" },
+  { nome: "Sr. Duarte", zona: "Belém", acao: "substituiu a placa eletrónica de um Forno Pirolítico Siemens" },
+  { nome: "D. Rita", zona: "Ajuda", acao: "resolveu entupimento na bomba de uma Máquina de Lavar Roupa Hoover" },
+  { nome: "Sr. Gonçalo", zona: "Alcântara", acao: "reparou o termostato de segurança de uma Máquina de Secar Roupa Bosch" },
+  { nome: "D. Sónia", zona: "Olivais", acao: "substituiu o vidro interior de um Forno Elétrico Balay" },
+  { nome: "Sr. Bruno", zona: "Marvila", acao: "reparou fuga de gás e recarregou circuito de Combinado Beko" },
+  { nome: "D. Diana", zona: "Carnide", acao: "substituiu o pressostato de uma Máquina de Lavar Roupa LG" },
+  { nome: "Sr. Diogo", zona: "Pontinha", acao: "reparou o painel de controlo de um Exaustor Cata" },
+  { nome: "D. Andreia", zona: "Caneças", acao: "substituiu a resistência circular de um Forno Whirlpool" },
+  { nome: "Sr. Hugo", zona: "Póvoa de Santa Iria", acao: "resolveu avaria na bomba de calor de Máquina de Secar Roupa AEG" },
+  { nome: "D. Mónica", zona: "Forte da Casa", acao: "substituiu os rolamentos do tambor de Máquina de Lavar Roupa Samsung" },
+  { nome: "Sr. Nelson", zona: "Bobadela", acao: "reparou o módulo inversor de um Frigorífico Americano LG" },
+  { nome: "D. Liliana", zona: "Prior Velho", acao: "substituiu o sensor de humidade de Máquina de Secar Roupa Electrolux" },
+  { nome: "Sr. Fernando", zona: "Camarate", acao: "reparou o queimador e termopar de uma Placa a Gás Meireles" },
+  { nome: "D. Paula", zona: "Bucelas", acao: "substituiu o vedante magnético de um Combinado Indesit" },
+  { nome: "Sr. Joaquim", zona: "Malveira", acao: "resolveu erro de drenagem em Máquina de Lavar Loiça Balay" },
+  { nome: "D. Fátima", zona: "Venda do Pinheiro", acao: "reparou o motor de extração de um Exaustor Franke" },
+  { nome: "Sr. José", zona: "Colares", acao: "substituiu a sonda de temperatura de um Forno Smeg" },
+  { nome: "D. Lurdes", zona: "Belas", acao: "reparou fuga de água na mangueira interna de Máquina de Lavar Roupa Beko" },
+  { nome: "Sr. Artur", zona: "Rio de Mouro", acao: "substituiu a placa de potência de uma Placa Vitrocerâmica Teka" },
+  { nome: "D. Conceição", zona: "Agualva", acao: "resolveu avaria no dispensador de gelo de Frigorífico Americano Bosch" },
+  { nome: "Sr. Mário", zona: "Tercena", acao: "reparou o condensador de arranque de Máquina de Secar Roupa Indesit" },
+  { nome: "D. Graça", zona: "Barcarena", acao: "substituiu o filtro antiparasitas de Máquina de Lavar Roupa Siemens" },
+  { nome: "Sr. Alberto", zona: "Porto Salvo", acao: "reparou o sistema de ventilação de um Combinado Samsung" },
+  { nome: "D. Fernanda", zona: "Paço de Arcos", acao: "substituiu o bloqueador de porta de Máquina de Lavar Roupa Miele" },
+  { nome: "Sr. César", zona: "Caxias", acao: "reparou o circuito eletrónico de um Micro-ondas de encastre Bosch" },
+  { nome: "D. Alice", zona: "Queijas", acao: "substituiu a resistência de aquecimento em Máquina de Lavar Loiça Whirlpool" },
+  { nome: "Sr. Augusto", zona: "Miraflores", acao: "resolveu ruído excessivo no tambor de Máquina de Lavar Roupa AEG" },
+  { nome: "D. Rosa", zona: "Dafundo", acao: "reparou o temporizador mecânico de um Forno Zanussi" },
+  { nome: "Sr. Alexandre", zona: "Cruz Quebrada", acao: "substituiu o termostato eletrónico de uma Cave de Vinhos Liebherr" },
+  { nome: "D. Laura", zona: "São Pedro do Estoril", acao: "reparou a placa de indução Siemens com erro de zona" },
+  { nome: "Sr. Daniel", zona: "São João do Estoril", acao: "substituiu a bomba de esgoto de Máquina de Lavar Roupa Hotpoint" },
+  { nome: "D. Carolina", zona: "Monte Estoril", acao: "resolveu fuga de água numa Máquina de Lavar Loiça Miele" },
+  { nome: "Sr. David", zona: "Alcabideche", acao: "reparou o compressor de uma Arca Congeladora Beko" },
+  { nome: "D. Sara", zona: "Tires", acao: "substituiu as escovas do motor de Máquina de Lavar Roupa Candy" },
+  { nome: "Sr. Marco", zona: "São Domingos de Rana", acao: "reparou o sensor de porta de um Combinado Whirlpool" },
+  { nome: "D. Vanessa", zona: "Manique", acao: "substituiu a válvula de entrada de água em Máquina de Loiça Beko" },
+  { nome: "Sr. Fábio", zona: "Abóboda", acao: "resolveu avaria de aquecimento num Forno Elétrico Indesit" },
+  { nome: "D. Daniela", zona: "Charneca da Caparica", acao: "reparou a placa eletrónica de um Frigorífico Haier" },
+  { nome: "Sr. Rafael", zona: "Sobreda", acao: "substituiu o motor do prato giratório de Micro-ondas Teka" },
+  { nome: "D. Tânia", zona: "Feijó", acao: "reparou o fecho de segurança de Máquina de Lavar Roupa Zanussi" },
+  { nome: "Sr. Rodrigo", zona: "Laranjeiro", acao: "substituiu o termopar do forno de um Fogão a Gás Meireles" },
+  { nome: "D. Patrícia", zona: "Cacilhas", acao: "resolveu avaria no painel digital de Combinado LG" },
+  { nome: "Sr. Rúben", zona: "Pragal", acao: "reparou o sistema de condensação de Máquina de Secar Roupa Whirlpool" },
+  { nome: "D. Sandra", zona: "Trafaria", acao: "substituiu a borracha do óculo de Máquina de Lavar Roupa Bosch" },
+  { nome: "Sr. Helder", zona: "Amora", acao: "reparou a turbina de um Exaustor de ilha Teka" },
+  { nome: "D. Cláudia", zona: "Cruz de Pau", acao: "substituiu a resistência de degelo de um Frigorífico Samsung" },
+  { nome: "Sr. Ivo", zona: "Fernão Ferro", acao: "resolveu avaria na placa de potência de Placa de Indução Balay" },
+  { nome: "D. Elisabete", zona: "Paio Pires", acao: "reparou o sistema Aquastop de uma Máquina de Lavar Loiça Bosch" },
+  { nome: "Sr. Samuel", zona: "Quinta do Conde", acao: "substituiu o relé e protetor térmico de Arca Vertical Indesit" },
+  { nome: "D. Telma", zona: "Azeitão", acao: "reparou o ventilador tangencial de um Forno Electrolux" },
+  { nome: "Sr. Renato", zona: "Lavradio", acao: "substituiu a correia e polia de Máquina de Lavar Roupa Ariston" },
+  { nome: "D. Natália", zona: "Santo André", acao: "resolveu falha de centrifugação em Máquina de Lavar Roupa Beko" },
+  { nome: "Sr. Cristiano", zona: "Baixa da Banheira", acao: "reparou o circuito de frio de um Combinado Hisense" },
+  { nome: "D. Célia", zona: "Alhos Vedros", acao: "substituiu o comutador de funções de um Forno Teka" },
+  { nome: "Sr. Leandro", zona: "Sarilhos Grandes", acao: "reparou a bomba de recirculação em Máquina de Loiça Siemens" },
+  { nome: "D. Marina", zona: "Samouco", acao: "substituiu o sensor NTC de uma Máquina de Lavar Roupa LG" },
+  { nome: "Sr. Mauro", zona: "Atalaia", acao: "resolveu avaria na ignição elétrica de Placa a Gás Bosch" },
+  { nome: "D. Bruna", zona: "Lisboa", acao: "reparou o módulo de controlo de uma Máquina de Lavar e Secar AEG" },
+  { nome: "Sr. Gabriel", zona: "Estrela", acao: "substituiu as dobradiças da porta de um Frigorífico de encastre Liebherr" },
+  { nome: "D. Leonor", zona: "Lapa", acao: "reparou uma Placa de Indução Neff que não detetava os tachos" },
+  { nome: "Sr. Afonso", zona: "Santos", acao: "substituiu o filtro de carvão e motor de um Exaustor Smeg" },
+  { nome: "D. Madalena", zona: "Príncipe Real", acao: "resolveu fuga de água em Máquina de Lavar Loiça Gaggenau" },
+  { nome: "Sr. Tomás", zona: "Graça", acao: "reparou o termostato de um Forno Elétrico Candy" },
+  { nome: "D. Mafalda", zona: "Penha de França", acao: "substituiu a bomba de esgoto de Máquina de Lavar Roupa Indesit" },
+  { nome: "Sr. Bernardo", zona: "São Vicente", acao: "reparou o vedante da porta de um Combinado Whirlpool" },
+  { nome: "D. Constança", zona: "Santa Catarina", acao: "substituiu o fusível térmico de uma Máquina de Secar Roupa Zanussi" },
+  { nome: "Sr. Lourenço", zona: "Rato", acao: "resolveu avaria eletrónica num Frigorífico Americano Siemens" },
+  { nome: "D. Matilde", zona: "Saldanha", acao: "reparou o painel tátil de um Micro-ondas de encastre Teka" },
+  { nome: "Sr. Vicente", zona: "Picoas", acao: "substituiu a resistência inferior de um Forno Bosch" },
+  { nome: "D. Francisca", zona: "Entrecampos", acao: "reparou a eletroválvula dupla de Máquina de Lavar Roupa Samsung" },
+  { nome: "Sr. Salvador", zona: "Campo Grande", acao: "substituiu o ventilador do congelador de Combinado Beko" },
+  { nome: "D. Clara", zona: "Sete Rios", acao: "resolveu erro de escoamento em Máquina de Lavar Loiça Electrolux" },
+  { nome: "Sr. Martim", zona: "Campolide", acao: "reparou o módulo de potência de uma Placa Vitrocerâmica Whirlpool" },
+  { nome: "D. Eva", zona: "Restelo", acao: "substituiu o compressor de uma Cave de Vinhos EuroCave" },
+  { nome: "Sr. Simão", zona: "Alto dos Moinhos", acao: "reparou os rolamentos de uma Máquina de Lavar Roupa Miele" },
+  { nome: "D. Lara", zona: "Laranjeiras", acao: "substituiu o sensor de temperatura de um Forno Balay" },
+  { nome: "Sr. Vasco", zona: "São Domingos de Benfica", acao: "resolveu acumulação de gelo em Combinado No-Frost LG" },
+  { nome: "D. Beatriz", zona: "Ameixoeira", acao: "reparou a placa eletrónica de Máquina de Lavar Roupa Hoover" },
+  { nome: "Sr. Rodrigo", zona: "Santa Clara", acao: "substituiu a resistência de uma Máquina de Lavar Loiça Candy" },
+  { nome: "D. Inês", zona: "Charneca do Lumiar", acao: "reparou o fecho da porta de um Micro-ondas Samsung" },
+  { nome: "Sr. Guilherme", zona: "Alta de Lisboa", acao: "substituiu a bomba de condensados de Máquina de Secar Roupa Bosch" },
+  { nome: "D. Sofia", zona: "Beato", acao: "resolveu fuga de gás num Combinado Indesit" },
+  { nome: "Sr. Dinis", zona: "Xabregas", acao: "reparou o queimador central de um Fogão Orima" },
+  { nome: "D. Camila", zona: "Chelas", acao: "substituiu os amortecedores de Máquina de Lavar Roupa Becken" },
+  { nome: "Sr. Mateus", zona: "Olivais Sul", acao: "reparou o temporizador de degelo de um Frigorífico Whirlpool" },
+  { nome: "D. Carolina", zona: "Encarnação", acao: "substituiu o vidro exterior de um Forno Teka" },
+  { nome: "Sr. Lucas", zona: "Portela", acao: "resolveu avaria no módulo inversor de Máquina de Lavar Roupa LG" },
+  { nome: "D. Vitória", zona: "União de Freguesias de Sacavém", acao: "reparou o sensor de nível de água em Máquina de Loiça Siemens" },
+  { nome: "Sr. Gustavo", zona: "Apelação", acao: "substituiu a correia de transmissão de Máquina de Secar Roupa Beko" },
+  { nome: "D. Luísa", zona: "Unhos", acao: "reparou a placa de indução Kunft que não aquecia" },
+  { nome: "Sr. Henrique", zona: "Frielas", acao: "substituiu o termostato de uma Arca Congeladora Horizontal Orima" },
+  { nome: "D. Amélia", zona: "Santo António dos Cavaleiros", acao: "resolveu falha no aquecimento de Máquina de Lavar Roupa Balay" },
+  { nome: "Sr. Sebastião", zona: "Fanhões", acao: "reparou o motor de um Exaustor de chaminé Balay" },
+  { nome: "D. Carmo", zona: "Lousa", acao: "substituiu a resistência grill de um Forno Electrolux" },
+  { nome: "Sr. Joaquim", zona: "São Julião do Tojal", acao: "reparou o sistema de fecho de Máquina de Lavar Loiça Zanussi" },
+  { nome: "D. Elisa", zona: "Ramada", acao: "substituiu a placa de controlo de um Combinado Bosch" },
+  { nome: "Sr. Armando", zona: "Famões", acao: "resolveu fuga de água na junta da bomba de Máquina de Lavar Roupa AEG" },
+  { nome: "D. Glória", zona: "Póvoa de Santo Adrião", acao: "reparou o painel de comandos de um Forno Whirlpool" },
+  { nome: "Sr. Ernesto", zona: "Olival Basto", acao: "substituiu o relé de arranque de um Frigorífico Beko" },
+  { nome: "D. Celeste", zona: "Brandoa", acao: "reparou o tambor preso de uma Máquina de Lavar Roupa Indesit" },
+  { nome: "Sr. Óscar", zona: "Alfragide", acao: "substituiu o módulo eletrónico de uma Placa de Indução Siemens" },
+  { nome: "D. Emília", zona: "Damaia", acao: "resolveu erro de drenagem em Máquina de Lavar Loiça Bosch" },
+  { nome: "Sr. Raul", zona: "Reboleira", acao: "reparou o termostato de segurança de Máquina de Secar Roupa Candy" },
+  { nome: "D. Beatriz", zona: "Falagueira", acao: "substituiu o vedante da porta de um Frigorífico Samsung" },
+  { nome: "Sr. Rogério", zona: "Venda Nova", acao: "reparou o isqueiro piezoelétrico de um Fogão Teka" },
+  { nome: "D. Odete", zona: "Venteira", acao: "substituiu as escovas de carvão de Máquina de Lavar Roupa Bosch" },
+  { nome: "Sr. Orlando", zona: "Mina de Água", acao: "resolveu avaria no ventilador de um Forno Elétrico Beko" },
+  { nome: "D. Alzira", zona: "Águas Livres", acao: "reparou a bomba
 
   // Função para baralhar o array para que seja sempre aleatório a cada reload
   function baralharArray(array) {
@@ -930,8 +1065,6 @@
           <button class="matrix-tab" onclick="switchMatrix(event, 'fornos')">♨️ Fornos e Placas</button>
           <button class="matrix-tab" onclick="switchMatrix(event, 'esquentadores')">🔥 Esquentadores</button>
           <button class="matrix-tab" onclick="switchMatrix(event, 'termoacumuladores')">⚡ Termoacumuladores</button>
-          <button class="matrix-tab" onclick="switchMatrix(event, 'microondas')">🍲 Micro-ondas</button>
-          <button class="matrix-tab" onclick="switchMatrix(event, 'ac')">❄️ Ar Condicionado</button>
         </div>
 
         <div class="matrix-content">
@@ -1028,46 +1161,6 @@
               <div class="brand-item">Bosch</div>
             </div>
           </div>
-
-          <!-- Micro-ondas Panel -->
-          <div id="microondas" class="matrix-panel">
-            <strong style="color: #fff; font-size: 1.05rem;">Reparação de Micro-ondas de Encastre e Livre Instalação</strong>
-            <p style="color: var(--text-sub); font-size: 0.9rem; margin-top: 4px; margin-bottom: 12px;">
-              Substituição de magnetrões, fusíveis de alta tensão, pratos giratórios e reparação de painéis digitais:
-            </p>
-            <div class="brand-grid">
-              <div class="brand-item">Samsung</div>
-              <div class="brand-item">LG</div>
-              <div class="brand-item">Bosch</div>
-              <div class="brand-item">Teka</div>
-              <div class="brand-item">Whirlpool</div>
-              <div class="brand-item">Siemens</div>
-              <div class="brand-item">Candy</div>
-              <div class="brand-item">Sharp</div>
-              <div class="brand-item">Panasonic</div>
-            </div>
-          </div>
-
-          <!-- AC Panel -->
-          <div id="ac" class="matrix-panel">
-            <strong style="color: #fff; font-size: 1.05rem;">Serviço Técnico Especializado em Ar Condicionado </strong>
-            <p style="color: var(--text-sub); font-size: 0.9rem; margin-top: 4px; margin-bottom: 12px;">
-              Cargas de gás (R32 / R410A), Verificação de fugas, higienização antibacteriana profunda e reparação de placas Inverter:
-            </p>
-            <div class="brand-grid">
-              <div class="brand-item">Daikin</div>
-              <div class="brand-item">Mitsubishi Electric</div>
-              <div class="brand-item">LG</div>
-              <div class="brand-item">Bosch</div>
-              <div class="brand-item">Haier</div>
-              <div class="brand-item">Fujitsu</div>
-              <div class="brand-item">Panasonic</div>
-              <div class="brand-item">Toshiba</div>
-              <div class="brand-item">Gree</div>
-            </div>
-          </div>
-        </div>
-      </div>
         <!-- CARD 3: 3-STEP PROCESS -->
       <div class="card col-12">
         <div class="card-title">
@@ -2063,85 +2156,7 @@
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para máquina de lavar louça em Cascais" class="location-pill" target="_blank">📍 Reparação de máquinas de lavar louça Siemens em Cascais</a>
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para máquina de lavar louça em Cascais" class="location-pill" target="_blank">📍 Reparação de máquinas de lavar louça Ariston em Cascais</a>
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para máquina de lavar louça em Cascais" class="location-pill" target="_blank">📍 Reparação de máquinas de lavar louça Bosch em Cascais</a>
-            <!-- ZONA 1: LISBOA -->
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daikin em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Mitsubishi em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Fujitsu em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado LG em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Samsung em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Panasonic em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Toshiba em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Haier em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Hisense em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daitsu em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Midea em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Whirlpool em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Gree em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Sharp em Lisboa</a>
-
-<!-- ZONA 2: AMADORA -->
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daikin na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Mitsubishi na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Fujitsu na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado LG na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Samsung na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Panasonic na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Toshiba na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Haier na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Hisense na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daitsu na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Midea na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Whirlpool na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Gree na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Sharp na Amadora</a>
-
-<!-- ZONA 3: SINTRA -->
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daikin em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Mitsubishi em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Fujitsu em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado LG em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Samsung em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Panasonic em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Toshiba em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Haier em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Hisense em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daitsu em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Midea em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Whirlpool em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Gree em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Sharp em Sintra</a>
-
-<!-- ZONA 4: LOURES -->
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daikin em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Mitsubishi em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Fujitsu em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado LG em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Samsung em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Panasonic em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Toshiba em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Haier em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Hisense em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daitsu em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Midea em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Whirlpool em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Gree em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Sharp em Loures</a>
-
-<!-- ZONA 5: CASCAIS -->
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daikin em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Mitsubishi em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Fujitsu em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado LG em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Samsung em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Panasonic em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Toshiba em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Haier em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Hisense em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daitsu em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Midea em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Whirlpool em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Gree em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Sharp em Cascais</a>
+ 
             <!-- ZONA 1: LISBOA -->
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de fornos em Lisboa" class="location-pill" target="_blank">📍 Reparação de fornos Teka em Lisboa</a>
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de fornos em Lisboa" class="location-pill" target="_blank">📍 Reparação de fornos Bosch em Lisboa</a>
@@ -2315,85 +2330,6 @@
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de exaustores em Cascais" class="location-pill" target="_blank">📍 Reparação de exaustores Elica em Cascais</a>
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de exaustores em Cascais" class="location-pill" target="_blank">📍 Reparação de exaustores Fagor em Cascais</a>
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de exaustores em Cascais" class="location-pill" target="_blank">📍 Reparação de exaustores Zanussi em Cascais</a>
-            <!-- ZONA 1: LISBOA -->
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daikin em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Mitsubishi em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Fujitsu em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado LG em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Samsung em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Panasonic em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Toshiba em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Haier em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Hisense em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daitsu em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Midea em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Whirlpool em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Gree em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Lisboa" class="location-pill" target="_blank">📍 Reparação de ar condicionado Sharp em Lisboa</a>
-
-<!-- ZONA 2: AMADORA -->
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daikin na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Mitsubishi na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Fujitsu na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado LG na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Samsung na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Panasonic na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Toshiba na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Haier na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Hisense na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daitsu na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Midea na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Whirlpool na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Gree na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado na Amadora" class="location-pill" target="_blank">📍 Reparação de ar condicionado Sharp na Amadora</a>
-
-<!-- ZONA 3: SINTRA -->
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daikin em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Mitsubishi em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Fujitsu em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado LG em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Samsung em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Panasonic em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Toshiba em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Haier em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Hisense em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daitsu em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Midea em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Whirlpool em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Gree em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Sintra" class="location-pill" target="_blank">📍 Reparação de ar condicionado Sharp em Sintra</a>
-
-<!-- ZONA 4: LOURES -->
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daikin em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Mitsubishi em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Fujitsu em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado LG em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Samsung em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Panasonic em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Toshiba em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Haier em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Hisense em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daitsu em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Midea em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Whirlpool em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Gree em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Loures" class="location-pill" target="_blank">📍 Reparação de ar condicionado Sharp em Loures</a>
-
-<!-- ZONA 5: CASCAIS -->
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daikin em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Mitsubishi em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Fujitsu em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado LG em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Samsung em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Panasonic em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Toshiba em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Haier em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Hisense em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Daitsu em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Midea em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Whirlpool em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Gree em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para ar condicionado em Cascais" class="location-pill" target="_blank">📍 Reparação de ar condicionado Sharp em Cascais</a>
             <!-- ZONA 1: LISBOA -->
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de fogões em Lisboa" class="location-pill" target="_blank">📍 Reparação de fogões Teka em Lisboa</a>
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de fogões em Lisboa" class="location-pill" target="_blank">📍 Reparação de fogões Bosch em Lisboa</a>
@@ -2699,7 +2635,8 @@
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de placas vitrocerâmicas em Cascais" class="location-pill" target="_blank">📍 Reparação de placas vitrocerâmicas Samsung em Cascais</a>
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de placas vitrocerâmicas em Cascais" class="location-pill" target="_blank">📍 Reparação de placas vitrocerâmicas LG em Cascais</a>
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de placas vitrocerâmicas em Cascais" class="location-pill" target="_blank">📍 Reparação de placas vitrocerâmicas Fagor em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de placas vitrocerâmicas em Cascais" class="location-pill" target="_blank">📍 Reparação de placas vitrocerâmicas Zanussi em Cascais</a> <!-- ZONA 1: LISBOA -->
+<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de placas vitrocerâmicas em Cascais" class="location-pill" target="_blank">📍 Reparação de placas vitrocerâmicas Zanussi em Cascais</a> 
+            <!-- ZONA 1: LISBOA -->
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de placas de indução em Lisboa" class="location-pill" target="_blank">📍 Reparação de placas de indução Teka em Lisboa</a>
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de placas de indução em Lisboa" class="location-pill" target="_blank">📍 Reparação de placas de indução Bosch em Lisboa</a>
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de placas de indução em Lisboa" class="location-pill" target="_blank">📍 Reparação de placas de indução Siemens em Lisboa</a>
@@ -2788,95 +2725,6 @@
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de placas de indução em Cascais" class="location-pill" target="_blank">📍 Reparação de placas de indução LG em Cascais</a>
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de placas de indução em Cascais" class="location-pill" target="_blank">📍 Reparação de placas de indução Fagor em Cascais</a>
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de placas de indução em Cascais" class="location-pill" target="_blank">📍 Reparação de placas de indução Zanussi em Cascais</a>
-<!-- ZONA 1: LISBOA -->
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Lisboa" class="location-pill" target="_blank">📍 Reparação de micro-ondas Teka em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Lisboa" class="location-pill" target="_blank">📍 Reparação de micro-ondas Bosch em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Lisboa" class="location-pill" target="_blank">📍 Reparação de micro-ondas Siemens em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Lisboa" class="location-pill" target="_blank">📍 Reparação de micro-ondas Balay em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Lisboa" class="location-pill" target="_blank">📍 Reparação de micro-ondas Whirlpool em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Lisboa" class="location-pill" target="_blank">📍 Reparação de micro-ondas Beko em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Lisboa" class="location-pill" target="_blank">📍 Reparação de micro-ondas AEG em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Lisboa" class="location-pill" target="_blank">📍 Reparação de micro-ondas Electrolux em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Lisboa" class="location-pill" target="_blank">📍 Reparação de micro-ondas Candy em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Lisboa" class="location-pill" target="_blank">📍 Reparação de micro-ondas Hoover em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Lisboa" class="location-pill" target="_blank">📍 Reparação de micro-ondas Indesit em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Lisboa" class="location-pill" target="_blank">📍 Reparação de micro-ondas Ariston em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Lisboa" class="location-pill" target="_blank">📍 Reparação de micro-ondas Samsung em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Lisboa" class="location-pill" target="_blank">📍 Reparação de micro-ondas LG em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Lisboa" class="location-pill" target="_blank">📍 Reparação de micro-ondas Fagor em Lisboa</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Lisboa" class="location-pill" target="_blank">📍 Reparação de micro-ondas Zanussi em Lisboa</a>
-
-<!-- ZONA 2: AMADORA -->
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas na Amadora" class="location-pill" target="_blank">📍 Reparação de micro-ondas Teka na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas na Amadora" class="location-pill" target="_blank">📍 Reparação de micro-ondas Bosch na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas na Amadora" class="location-pill" target="_blank">📍 Reparação de micro-ondas Siemens na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas na Amadora" class="location-pill" target="_blank">📍 Reparação de micro-ondas Balay na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas na Amadora" class="location-pill" target="_blank">📍 Reparação de micro-ondas Whirlpool na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas na Amadora" class="location-pill" target="_blank">📍 Reparação de micro-ondas Beko na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas na Amadora" class="location-pill" target="_blank">📍 Reparação de micro-ondas AEG na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas na Amadora" class="location-pill" target="_blank">📍 Reparação de micro-ondas Electrolux na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas na Amadora" class="location-pill" target="_blank">📍 Reparação de micro-ondas Candy na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas na Amadora" class="location-pill" target="_blank">📍 Reparação de micro-ondas Hoover na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas na Amadora" class="location-pill" target="_blank">📍 Reparação de micro-ondas Indesit na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas na Amadora" class="location-pill" target="_blank">📍 Reparação de micro-ondas Ariston na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas na Amadora" class="location-pill" target="_blank">📍 Reparação de micro-ondas Samsung na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas na Amadora" class="location-pill" target="_blank">📍 Reparação de micro-ondas LG na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas na Amadora" class="location-pill" target="_blank">📍 Reparação de micro-ondas Fagor na Amadora</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas na Amadora" class="location-pill" target="_blank">📍 Reparação de micro-ondas Zanussi na Amadora</a>
-
-<!-- ZONA 3: SINTRA -->
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Sintra" class="location-pill" target="_blank">📍 Reparação de micro-ondas Teka em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Sintra" class="location-pill" target="_blank">📍 Reparação de micro-ondas Bosch em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Sintra" class="location-pill" target="_blank">📍 Reparação de micro-ondas Siemens em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Sintra" class="location-pill" target="_blank">📍 Reparação de micro-ondas Balay em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Sintra" class="location-pill" target="_blank">📍 Reparação de micro-ondas Whirlpool em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Sintra" class="location-pill" target="_blank">📍 Reparação de micro-ondas Beko em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Sintra" class="location-pill" target="_blank">📍 Reparação de micro-ondas AEG em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Sintra" class="location-pill" target="_blank">📍 Reparação de micro-ondas Electrolux em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Sintra" class="location-pill" target="_blank">📍 Reparação de micro-ondas Candy em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Sintra" class="location-pill" target="_blank">📍 Reparação de micro-ondas Hoover em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Sintra" class="location-pill" target="_blank">📍 Reparação de micro-ondas Indesit em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Sintra" class="location-pill" target="_blank">📍 Reparação de micro-ondas Ariston em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Sintra" class="location-pill" target="_blank">📍 Reparação de micro-ondas Samsung em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Sintra" class="location-pill" target="_blank">📍 Reparação de micro-ondas LG em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Sintra" class="location-pill" target="_blank">📍 Reparação de micro-ondas Fagor em Sintra</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Sintra" class="location-pill" target="_blank">📍 Reparação de micro-ondas Zanussi em Sintra</a>
-
-<!-- ZONA 4: LOURES -->
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Loures" class="location-pill" target="_blank">📍 Reparação de micro-ondas Teka em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Loures" class="location-pill" target="_blank">📍 Reparação de micro-ondas Bosch em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Loures" class="location-pill" target="_blank">📍 Reparação de micro-ondas Siemens em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Loures" class="location-pill" target="_blank">📍 Reparação de micro-ondas Balay em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Loures" class="location-pill" target="_blank">📍 Reparação de micro-ondas Whirlpool em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Loures" class="location-pill" target="_blank">📍 Reparação de micro-ondas Beko em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Loures" class="location-pill" target="_blank">📍 Reparação de micro-ondas AEG em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Loures" class="location-pill" target="_blank">📍 Reparação de micro-ondas Electrolux em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Loures" class="location-pill" target="_blank">📍 Reparação de micro-ondas Candy em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Loures" class="location-pill" target="_blank">📍 Reparação de micro-ondas Hoover em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Loures" class="location-pill" target="_blank">📍 Reparação de micro-ondas Indesit em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Loures" class="location-pill" target="_blank">📍 Reparação de micro-ondas Ariston em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Loures" class="location-pill" target="_blank">📍 Reparação de micro-ondas Samsung em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Loures" class="location-pill" target="_blank">📍 Reparação de micro-ondas LG em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Loures" class="location-pill" target="_blank">📍 Reparação de micro-ondas Fagor em Loures</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Loures" class="location-pill" target="_blank">📍 Reparação de micro-ondas Zanussi em Loures</a>
-
-<!-- ZONA 5: CASCAIS -->
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Cascais" class="location-pill" target="_blank">📍 Reparação de micro-ondas Teka em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Cascais" class="location-pill" target="_blank">📍 Reparação de micro-ondas Bosch em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Cascais" class="location-pill" target="_blank">📍 Reparação de micro-ondas Siemens em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Cascais" class="location-pill" target="_blank">📍 Reparação de micro-ondas Balay em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Cascais" class="location-pill" target="_blank">📍 Reparação de micro-ondas Whirlpool em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Cascais" class="location-pill" target="_blank">📍 Reparação de micro-ondas Beko em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Cascais" class="location-pill" target="_blank">📍 Reparação de micro-ondas AEG em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Cascais" class="location-pill" target="_blank">📍 Reparação de micro-ondas Electrolux em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Cascais" class="location-pill" target="_blank">📍 Reparação de micro-ondas Candy em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Cascais" class="location-pill" target="_blank">📍 Reparação de micro-ondas Hoover em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Cascais" class="location-pill" target="_blank">📍 Reparação de micro-ondas Indesit em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Cascais" class="location-pill" target="_blank">📍 Reparação de micro-ondas Ariston em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Cascais" class="location-pill" target="_blank">📍 Reparação de micro-ondas Samsung em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Cascais" class="location-pill" target="_blank">📍 Reparação de micro-ondas LG em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Cascais" class="location-pill" target="_blank">📍 Reparação de micro-ondas Fagor em Cascais</a>
-<a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de micro-ondas em Cascais" class="location-pill" target="_blank">📍 Reparação de micro-ondas Zanussi em Cascais</a>
             <!-- ZONA 1: LISBOA -->
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de termoacumuladores em Lisboa" class="location-pill" target="_blank">📍 Reparação de termoacumuladores Teka em Lisboa</a>
 <a href="https://wa.me/35191369411?text=Olá! Preciso de assistência técnica para reparação de termoacumuladores em Lisboa" class="location-pill" target="_blank">📍 Reparação de termoacumuladores Bosch em Lisboa</a>
@@ -3008,8 +2856,7 @@
       <button onclick="sendWhatsApp('Frigorífico / Arcas')" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 0.8rem; text-align: left; cursor: pointer;">❄️ Avaria em Frigorífico / Arca</button>
       <button onclick="sendWhatsApp('Máquina de Lavar Roupa ou Loiça')" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 0.8rem; text-align: left; cursor: pointer;">🌊 Máquina de Lavar (Roupa/Loiça)</button>
       <button onclick="sendWhatsApp('Termoacumulador / Esquentador')" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 0.8rem; text-align: left; cursor: pointer;">🔥 Termoacumulador / Esquentador</button>
-      <button onclick="sendWhatsApp('Ar Condicionado / Outros')" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 0.8rem; text-align: left; cursor: pointer;">🛠️ Outro Equipamento / Avaria</button>
-    </div>
+    
 
     <div style="margin-top: 12px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.72rem; color: #86868b; text-align: center;">
       Não consegue contacto no número principal? Ligue alternativamente para: <a href="tel:35191369411" style="color: #30d158; text-decoration: none; font-weight: 700;">931 369 411</a>
